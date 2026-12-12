@@ -1,0 +1,16 @@
+
+{
+  "rules": {
+    "userImages": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$imageId": {
+          ".validate": "newData.hasChildren(['data', 'name', 'contentType']) && newData.child('data').isString() && newData.child('name').isString() && newData.child('contentType').isString()"
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}
